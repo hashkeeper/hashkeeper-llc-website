@@ -561,3 +561,14 @@ footer #path3 { fill: var(--footer-fill3) }
 footer #path4 { fill: var(--footer-fill4) }
 footer #path5 { fill: var(--footer-fill5) }
 footer #path6 { fill: var(--footer-fill6) }
+
+/* Fonts */
+@font-face {
+  font-family: 'Metamorphous';
+  src: url('./../fonts/metamorphous_5.2.8/webfonts/metamorphous-latin-400-normal.woff') format('woff'),
+       url('./../fonts/metamorphous_5.2.8/webfonts/metamorphous-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+
+  --stack-fill: linear-gradient(#29ff21ff #39e8ffff #3661ffff #873dffff);
+}

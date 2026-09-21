@@ -23,7 +23,7 @@ export class ThemeManager {
 
   #init () {
     this.themeCheck();
-    this.nodeObj.root.setAttribute('id', `${this.monthChecked}${this.contrChecked}`);
+    this.nodeObj.body.setAttribute('data-theme', `${this.monthChecked}${this.contrChecked}`);
     this.refreshTheme.addEventListener("click", this.themeByDate);
     this.elArr.forEach(cur => cur.addEventListener("change", this.changeTheme));
     this.#forceReset();
@@ -42,7 +42,7 @@ export class ThemeManager {
     localStorage.setItem("monthSet", this.monthChecked);
     this.contrChecked = this.nodeObj.root.querySelector('input[name="contr"]:checked').value;
     localStorage.setItem("contrSet", this.contrChecked);
-    this.nodeObj.root.setAttribute('id', `${this.monthChecked}${this.contrChecked}`);
+    this.nodeObj.body.setAttribute('data-theme', `${this.monthChecked}${this.contrChecked}`);
     this.#forceReset();
   }
 
@@ -50,10 +50,10 @@ export class ThemeManager {
     this.nodeObj.root.querySelector(`.monthTheme > input[value="${this.curMonth}"]`).checked = true;
     this.monthChecked = this.nodeObj.root.querySelector('input[name="theme"]:checked').value;
     localStorage.setItem("monthSet", this.monthChecked);
-    this.nodeObj.root.querySelector(`.contrTheme > input#lightTheme`).checked = true;
+    this.nodeObj.root.querySelector(`.contrTheme > input#darkTheme`).checked = true;
     this.contrChecked = this.nodeObj.root.querySelector('input[name="contr"]:checked').value;
     localStorage.setItem("contrSet", this.contrChecked);
-    this.nodeObj.root.setAttribute('id', `${this.monthChecked}${this.contrChecked}`);
+    this.nodeObj.body.setAttribute('data-theme', `${this.monthChecked}${this.contrChecked}`);
   }
 
   themeCheck () {
